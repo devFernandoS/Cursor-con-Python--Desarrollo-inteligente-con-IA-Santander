@@ -1,4 +1,10 @@
 def calculardores():
+    """
+    Función principal de una calculadora interactiva por consola.
+    Permite al usuario seleccionar una operación matemática básica (suma, resta, multiplicación o división)
+    e ingresar dos operandos. Muestra el resultado tras cada operación y continúa pidiendo operaciones
+    hasta que el usuario introduzca 'salir'.
+    """
     print("Ingrese la operacion a realizar\n")
     print("S->suma")
     print("R->resta")
