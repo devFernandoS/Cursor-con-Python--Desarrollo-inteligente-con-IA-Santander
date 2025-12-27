@@ -19,5 +19,9 @@
             <li>No hay tareas.</li>
         {% endfor %}
     </ul>
+    <form action="/agregar" method="post">
+        <input type="text" name="texto_tarea" placeholder="Nueva tarea" required>
+        <button type="submit">Agregar</button>
+    </form>
 </body>
 </html>

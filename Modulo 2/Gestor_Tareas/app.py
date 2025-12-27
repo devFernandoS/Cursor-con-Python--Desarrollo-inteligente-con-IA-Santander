@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, redirect, render_template, request
 
 
 app = Flask(__name__)
@@ -17,6 +17,19 @@ def index():
     tareas_ordenadas = sorted(tareas, key=lambda t: t['hecho'])
 
     return render_template('index.html', tareas=tareas_ordenadas)
+
+@app.route('/agregar', methods=['POST'])
+
+def agregar():
+
+    texto_tarea = request.form.get('texto_tarea')
+
+    if texto_tarea:
+
+        agregar_tarea(texto_tarea)
+
+    return redirect('/')
+    
 
 if __name__ == "__main__":
     app.run(debug=True)
