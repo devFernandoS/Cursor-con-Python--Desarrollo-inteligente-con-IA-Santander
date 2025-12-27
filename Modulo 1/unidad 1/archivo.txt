@@ -1,0 +1,14 @@
+Lista de precios de insumos informáticos
+
+1. Mouse óptico.................... $8.50
+2. Teclado mecánico................ $45.00
+3. Monitor LED 24"................. $120.00
+4. Disco SSD 480GB................. $35.00
+5. Memoria RAM 8GB................. $32.00
+6. Impresora multifunción.......... $79.90
+7. Cable HDMI (2m)................. $4.90
+8. Router WiFi..................... $29.50
+9. Auriculares con micro........... $15.90
+10. Webcam Full HD................. $22.00
+
+Precios sujetos a cambios sin previo aviso.

@@ -1,0 +1,9 @@
+Python es fácil, Python es divertido. Aprender Python es útil.
+Fácil, fácil, útil, útil: ¿es fácil o útil?
+Programar en Python, programar en Java, programar en C++.
+¡Diviértete programando! 1, 2, 3 veces fácil; 2 veces útil.
+Python; Java; C++; Python, Python, Java.
+Aprende. Aprende. Aprende.
+---
+Total de palabras: 46
+Total de palabras únicas: 17

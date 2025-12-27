@@ -1,0 +1,7 @@
+Aquí hay muchas palabras en este texto. Algunas palabras se repiten y otras no.
+Esto es una prueba sencilla para contar correctamente palabras en Python.
+Python es sencillo y poderoso.
+
+---
+Total de palabras: 37
+Total de palabras únicas: 24
