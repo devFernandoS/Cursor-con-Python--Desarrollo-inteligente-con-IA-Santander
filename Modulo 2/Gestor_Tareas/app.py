@@ -37,7 +37,6 @@ def index():
     return render_template('index.html', tareas=tareas_ordenadas)
 
 @app.route('/agregar', methods=['POST'])
-
 def agregar():
 
     texto_tarea = request.form.get('texto_tarea')
@@ -48,6 +47,15 @@ def agregar():
 
     return redirect('/')
     
+
+@app.route('/completar/<int:id>')
+
+def completar(id):
+
+    completar_tarea(id)
+
+    return redirect('/')
+
 
 if __name__ == "__main__":
     app.run(debug=True)

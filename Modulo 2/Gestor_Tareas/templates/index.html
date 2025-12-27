@@ -12,7 +12,7 @@
                 {% if tarea.hecho %}
                     <s>{{ tarea.texto }}</s>
                 {% else %}
-                    {{ tarea.texto }}
+                    {{ tarea.texto }} <a href="/completar/{{ tarea.id }}">[Completar]</a>
                 {% endif %}
             </li>
         {% else %}
