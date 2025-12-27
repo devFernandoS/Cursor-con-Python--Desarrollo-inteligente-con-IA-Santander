@@ -1,0 +1,4 @@
+pandas
+matplotlib
+# Si quieres usar la API de Kaggle para descargar datasets:
+# kaggle
