@@ -1,18 +1,26 @@
-from flask import Flask
+from flask import Flask, render_template
+
 
 app = Flask(__name__)
-
-@app.route("/")
-def home():
-    return "¡Hola, mundo! Esta es una aplicación Flask básica."
-
-if __name__ == "__main__":
-    app.run(debug=True)
 
 
 tareas=[]
 
 siguiente_id = 1 ## Para simular id db, que no inicia en 0.
+
+
+@app.route("/")
+def index():
+
+    # Ordenar tareas: incompletas primero, luego completadas
+
+    tareas_ordenadas = sorted(tareas, key=lambda t: t['hecho'])
+
+    return render_template('index.html', tareas=tareas_ordenadas)
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
 
 
 def agregar_tarea(texto):

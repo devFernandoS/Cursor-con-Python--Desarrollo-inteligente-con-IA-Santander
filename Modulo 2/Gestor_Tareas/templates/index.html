@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Tareas</title>
+</head>
+<body>
+    <h1>Lista de Tareas</h1>
+    <ul>
+        {% for tarea in tareas %}
+            <li>
+                {% if tarea.hecho %}
+                    <s>{{ tarea.texto }}</s>
+                {% else %}
+                    {{ tarea.texto }}
+                {% endif %}
+            </li>
+        {% else %}
+            <li>No hay tareas.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
