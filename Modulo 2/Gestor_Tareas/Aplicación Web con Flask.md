@@ -1,56 +1,108 @@
-Aplicación Web con Flask – “Gestor de Tareas Personal”
+# 📝 Aplicación Web con Flask – Gestor de Tareas Personal
 
-Descripción: Desarrollaremos una pequeña aplicación web para gestionar tareas pendientes (to-do list). Los usuarios podrán agregar tareas, marcarlas como completadas y ver la lista actual. Usaremos Flask, un micro-framework web de Python muy popular y sencillo de aprender. Este proyecto cubrirá conceptos de desarrollo web como rutas, plantillas HTML, formularios y despliegue local
+## Descripción
+Desarrollaremos una pequeña aplicación web para gestionar tareas pendientes (**to-do list**). 
+Los usuarios podrán:
+- Agregar tareas
+- Marcarlas como completadas
+- Ver la lista actual
 
+Se usará **Flask**, un micro-framework web de Python muy popular y sencillo de aprender. 
+Este proyecto cubre:
+- Rutas web
+- Plantillas HTML
+- Formularios
+- Despliegue local
 
-Crea una carpeta gestor_tareas y ábrela en Cursor. Dentro, crea un entorno virtual e instala Flask:
+---
 
-cd "gestor_tareas" || mkdir "gestor_tareas" && cd "gestor_tareas" && python -m venv venv
+## 🏁 Comenzando el proyecto
 
-pip install flask
-Deja que Cursor te ayude creando un archivo principal app.py. Podemos pedir: "Crea un esqueleto de aplicación Flask simple". La IA probablemente generará:
+1. **Crea y abre la carpeta del proyecto:**
+   ```bash
+   mkdir gestor_tareas && cd gestor_tareas
+   ```
+2. **Crea un entorno virtual e instala Flask:**
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate     # En Windows
+   # source venv/bin/activate   # En Linux/MacOS
+   pip install flask
+   ```
+3. **Crea el archivo principal `app.py`:**
 
-from flask import Flask
+   ```python
+   from flask import Flask
 
-app = Flask(__name__)
+   app = Flask(__name__)
 
+   @app.route('/')
+   def index():
+       return "Hola, mundo!"
 
+   if __name__ == '__main__':
+       app.run(debug=True)
+   ```
 
+---
 
-@app.route('/')
+## ▶️ Ejecución y prueba inicial
 
-def index():
-
-    return "Hola, mundo!"
-
-
-
-
-if __name__ == '__main__':
-
-    app.run(debug=True)
-Esta estructura mínima sirve para comprobar que Flask está funcionando (devolverá "Hola, mundo!" en la página principal).
-
-
-Ejecución y prueba inicial
-Inicia la app desde Cursor. Puedes usar la terminal:
+Ejecuta el servidor local:
+```bash
 python app.py
-Flask por defecto escuchará en http://127.0.0.1:5000. Abre tu navegador en esa URL y verifica que ves el mensaje. (La IA incluso podría recordarte la URL en su respuesta.)
+```
+- Abre tu navegador en **http://127.0.0.1:5000**
+- Deberías ver el mensaje `"Hola, mundo!"`
 
-Implementar funcionalidades
-Ahora planifiquemos las rutas:
+---
 
-Página principal (/): mostrar la lista de tareas y un formulario para añadir una nueva.
+## 🚦 Estructura de rutas y funcionalidades
 
-Acción /agregar: procesar el formulario de nueva tarea (por método POST) y luego redirigir a /.
+- **Página principal `/`**: muestra la lista de tareas y un formulario para agregar nuevas tareas.
+- **Ruta `/agregar`**: procesa el formulario (POST), añade una tarea y redirige a `/`.
+- **Ruta `/completar/<id>`**: marca una tarea como completada.  
+  *(En este proyecto simple, las tareas se guardan en una lista en memoria como diccionarios: `{'id': ..., 'texto': ..., 'hecho': ...}`)*
 
-Acción /completar/<id>: marcar una tarea como completada (quizá indicando por URL o formulario qué tarea). Para manejar datos sin base de datos en este simple proyecto, podemos mantener una lista en memoria de tareas. Cada tarea puede ser un diccionario con {'id': ..., 'texto': ..., 'hecho': ...}.
+---
 
-Prueba completa de la app
-Reinicia app.py (Flask con debug recarga solo al guardar normalmente, pero a veces es mejor parar y ejecutar de nuevo). Entra a http://127.0.0.1:5000:
+## 🧪 Prueba completa de la app
 
-Deberías ver “Gestor de Tareas” y una lista (vacía al inicio) y el formulario.
-Agrega una tarea "Comprar leche", pulsa agregar. Debe volver a / y mostrar "Comprar leche [Completar]".
-Pulsa [Completar], debe tachar "Comprar leche".
-Añade varias tareas, comprueba que las no completadas salen sin tachar arriba, etc.
-Si algo falla (error 500 en Flask), revisa la consola donde corre la app para ver la traza y corrígelo. La IA puede ayudar interpretando la traza.
+1. Visualiza “Gestor de Tareas” con la lista (vacía al inicio) y el formulario.
+2. Agrega una tarea (ej: “Comprar leche”) y pulsa *Agregar*.
+3. Se mostrará con [Completar]. Al hacer clic, debe tacharse la tarea.
+4. Añade más tareas y verifica estos estados.
+5. Si ocurre un **Error 500**, revisa la consola donde ejecutas la app para la traza.
+
+---
+
+## ⭐ Mejoras opcionales
+
+### ❇️ Eliminar/editar tareas, o guardar tareas en archivo JSON (persistencia):
+
+#### Guardar tareas en JSON
+```python
+import json
+
+def guardar_datos():
+    with open('tareas.json', 'w') as f:
+        json.dump({'siguiente_id': siguiente_id, 'tareas': tareas}, f)
+
+# Llamar a guardar_datos() al agregar o completar tarea
+
+def cargar_datos():
+    global siguiente_id, tareas
+    try:
+        with open('tareas.json', 'r') as f:
+            data = json.load(f)
+            tareas = data['tareas']
+            siguiente_id = data['siguiente_id']
+    except FileNotFoundError:
+        pass
+# Llamar cargar_datos() al inicio, antes de definir rutas
+```
+Ahora, cuando reinicies tu app, las tareas previas se cargarán desde el JSON.
+
+---
+
+> ¿Necesitas ayuda para plantillas HTML, formularios web, o avanzar hacia un CRUD completo? ¡Consúltame!
